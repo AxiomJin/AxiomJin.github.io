@@ -14,7 +14,7 @@ window.HOMEPAGE_DATA = {
     "Reinforcement Learning",
     "Embodied AI"
   ],
-  "photo": "portrait.png?v=20261201",
+  "photo": "portrait.png?v=20261201-avatar2",
   "email": "hbjin25@stu.pku.edu.cn",
   "meeting": {
     "mode": "automatic",
