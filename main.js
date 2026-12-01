@@ -42,7 +42,7 @@
     const dark = theme === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     themeButton.setAttribute('aria-label', dark ? '切换为浅色模式' : '切换为深色模式');
-    $('meta[name="theme-color"]').content = dark ? '#0f141b' : '#f4f6fa';
+    $('meta[name="theme-color"]').content = dark ? '#0a0d14' : '#f6f7f9';
     if (save) storage.set('personal-homepage-theme', dark ? 'dark' : 'light');
   };
   applyTheme(storage.get('personal-homepage-theme') || root.dataset.theme || 'light');
