@@ -34,10 +34,6 @@ window.HOMEPAGE_DATA = {
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
   "links": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/AxiomJin"
-    },
-    {
       "label": "ViaTumLab",
       "url": "https://viatumlab.inkmindspace.com/"
     }
@@ -62,8 +58,8 @@ window.HOMEPAGE_DATA = {
       "value": "李革教授"
     },
     {
-      "label": "GitHub",
-      "value": "@AxiomJin"
+      "label": "研究主题",
+      "value": "Agentic RL"
     }
   ],
   "research": [

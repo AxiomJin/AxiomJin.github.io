@@ -114,7 +114,7 @@
   const fallbackFacts = [
     { value: data.affiliation || '北京大学', label: '学习与工作' },
     { value: 'ViaTumLab', label: '当前角色' },
-    { value: '@AxiomJin', label: 'GitHub' },
+    { value: 'Agentic RL', label: '研究主题' },
     { value: 'Agents & RL', label: '研究关键词' },
   ];
   const factsGrid = $('#facts-grid');
@@ -354,16 +354,12 @@
     rings.append(floatTags);
     researchCard.append(researchTop, rings, make('h3', '', 'Agents & RL'), make('p', '', (data.keywords || []).join(' · ')), make('p', 'meta', 'Research × Build'));
     grid.append(researchCard);
-    const github = (data.links || []).find((item) => (item.name || item.label || '').toLowerCase().includes('github'));
-    if (github) {
-      const more = make('a', 'card small tint-a'); setLink(more, github.url);
-      const top = make('div', 'card-top'); top.append(make('p', 'tag', '持续构建'), make('span', 'arr', '↗'));
-      const sheets = make('div', 'art art-sheets');
-      ['code', 'learn', 'share'].forEach((label, index) => sheets.append(make('span', `s${index + 1}`, label)));
-      const meta = make('p', 'proj-meta'); meta.append(make('span', 'role', 'GitHub'), make('span', '', 'Open source'));
-      more.append(top, sheets, make('h3', '', 'More on GitHub'), make('p', '', '关注我的开源项目与后续更新。'), make('p', 'meta', '@AxiomJin'), meta);
-      grid.append(more);
-    }
+    const more = make('article', 'card small tint-a');
+    const top = make('div', 'card-top'); top.append(make('p', 'tag', '持续构建'));
+    const sheets = make('div', 'art art-sheets');
+    ['code', 'learn', 'share'].forEach((label, index) => sheets.append(make('span', `s${index + 1}`, label)));
+    more.append(top, sheets, make('h3', '', '研究与实践'), make('p', '', '持续探索智能体的训练与真实执行。'), make('p', 'meta', 'Research × Build'));
+    grid.append(more);
   }
 
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') ? data.email : '';
