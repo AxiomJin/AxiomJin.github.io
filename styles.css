@@ -389,14 +389,14 @@ h2 {
 /* portrait scene */
 .scene {
   position: relative;
-  height: 500px;
+  height: 580px;
   display: grid;
   place-items: center;
 }
 .model-halo {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 43%;
   translate: -50% -50%;
   width: 560px;
   height: 560px;
@@ -449,10 +449,11 @@ h2 {
   position: relative;
   width: 258px; height: 362px;
   rotate: 2.5deg;
+  translate: 0 -64px;
   transition: rotate .6s, translate .6s;
   z-index: 1;
 }
-.portrait-tilt:hover { rotate: 0deg; translate: 0 -8px; }
+.portrait-tilt:hover { rotate: 0deg; translate: 0 -72px; }
 .portrait {
   margin: 0;
   width: 100%; height: 100%;
@@ -477,6 +478,67 @@ h2 {
   transition: opacity .4s;
 }
 .portrait:hover::after { opacity: 1; }
+
+/* A small circuit of research themes below the portrait, not over the face. */
+.research-field {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  translate: -50% 0;
+  width: min(480px, calc(100% + 12px));
+  z-index: 2;
+  pointer-events: none;
+}
+.field-circuit {
+  display: block;
+  width: min(420px, 100%);
+  height: 20px;
+  margin: 0 auto 10px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: .46;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.field-circuit circle { fill: var(--accent); stroke: none; }
+.field-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.field-nodes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 6px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--card-highlight), 0 3px 12px -7px color-mix(in srgb, var(--ink) 25%, transparent);
+  color: var(--ink-soft);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.field-nodes .field-wide {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--hairline));
+  color: var(--accent-strong);
+}
+.field-nodes svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hero-foot {
   position: absolute;
   left: 40px; right: 40px; bottom: 26px;
@@ -1950,7 +2012,7 @@ h2 {
   .wrap { padding-inline: 26px; }
   .head-inner { padding-inline: 26px; gap: 16px; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: calc(var(--head-h) + 40px); }
-  .scene { height: 430px; margin-top: 10px; }
+  .scene { height: 560px; margin-top: 10px; }
   .hero-foot { left: 26px; right: 26px; }
   .sec-head { flex-direction: column; align-items: flex-start; }
   .sec-note { text-align: left; }
@@ -1973,9 +2035,13 @@ h2 {
   .hero h1 { margin: 20px 0 24px; }
   .intro { font-size: 15.5px; }
   .actions { gap: 18px; flex-wrap: wrap; }
-  .scene { height: 400px; }
-  .portrait-tilt { width: 210px; height: 300px; }
-  .model-halo { width: 430px; height: 430px; }
+  .scene { height: 510px; }
+  .portrait-tilt { width: 210px; height: 300px; translate: 0 -78px; }
+  .portrait-tilt:hover { translate: 0 -86px; }
+  .model-halo { width: 430px; height: 430px; top: 36%; }
+  .research-field { bottom: 4px; }
+  .field-nodes { gap: 7px; }
+  .field-nodes li { min-height: 31px; padding: 5px 8px; font-size: 9px; }
   .intro br { display: none; }
   .hero-foot-static { display: none; }
   .hero-live { font-size: 11.5px; }
@@ -2036,7 +2102,10 @@ h2 {
   }
   .js [data-reveal] { opacity: 1; translate: 0 0; }
   .ambient i { translate: 0 0; }
-  .portrait-tilt, .portrait-tilt:hover { rotate: 2.5deg; translate: 0 0; }
+  .portrait-tilt, .portrait-tilt:hover { rotate: 2.5deg; translate: 0 -64px; }
+  @media (max-width: 620px) {
+    .portrait-tilt, .portrait-tilt:hover { translate: 0 -78px; }
+  }
   .card:hover, .solid:hover { translate: 0 0; }
 }
 
