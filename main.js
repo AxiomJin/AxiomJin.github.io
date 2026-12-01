@@ -69,7 +69,23 @@
   updateHeader();
 
   setText('#chinese-name', data.name);
-  setText('.hero-role', data.role);
+  const roleNode = $('.hero-role');
+  const roleText = data.role || '星途弧光 InkMind 创始人 · CEO';
+  const brand = data.roleLink && typeof data.roleLink.label === 'string' && roleText.includes(data.roleLink.label) ? data.roleLink : null;
+  if (roleNode && brand) {
+    const at = roleText.indexOf(brand.label);
+    const brandLink = make('a', 'role-link');
+    setLink(brandLink, brand.url);
+    brandLink.setAttribute('aria-label', `访问${brand.label} 官网`);
+    brandLink.append(icon('arrow', 13));
+    roleNode.replaceChildren(
+      document.createTextNode(roleText.slice(0, at + brand.label.length)),
+      brandLink,
+      document.createTextNode(roleText.slice(at + brand.label.length)),
+    );
+  } else {
+    setText('.hero-role', roleText);
+  }
   setText('.hero-bio', data.bio || data.intro);
   setText('.hero-foot span:first-child', data.status || '研究 · 构建 · 分享');
   setText('#about-affiliation', data.affiliation || data.role);

@@ -336,6 +336,16 @@ h2 {
   max-width: 34em;
 }
 .intro strong { font-weight: 600; color: var(--ink); }
+.hero-role .role-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1px;
+  color: var(--accent);
+  vertical-align: -1px;
+  transition: color .25s, translate .25s;
+}
+.hero-role .role-link:hover { color: var(--accent-strong); translate: 0 -1px; }
+.hero-role .role-link svg { display: block; }
 .actions {
   display: flex;
   align-items: center;

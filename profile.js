@@ -4,6 +4,10 @@ window.HOMEPAGE_DATA = {
   "shortName": "靳宏博",
   "initials": "HJ",
   "role": "星途弧光 InkMind 创始人 · CEO",
+  "roleLink": {
+    "label": "星途弧光 InkMind",
+    "url": "https://inkmind-ai.com/"
+  },
   "affiliation": "北京大学 · 星途弧光 InkMind",
   "intro": "北京大学计算机学院计算机科学与技术博士生，师从李革教授。",
   "note": "研究，为了理解。构建，为了抵达。",
