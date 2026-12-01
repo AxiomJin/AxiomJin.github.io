@@ -408,20 +408,27 @@
   }));
 
   const likeButton = $('#appreciation');
-  let likes = Math.max(0, Number.parseInt(storage.get('personal-homepage-likes') || '0', 10) || 0);
+  // Displayed count = configured base + one per elapsed hour since the anchor + the visitor's own like.
+  // Time-derived (no backend), so every visitor sees the same number at the same moment.
+  const likeConfig = data.appreciation || {};
+  const likeBase = Number.isFinite(likeConfig.base) ? likeConfig.base : 0;
+  const likeSince = Date.parse(likeConfig.since || '');
+  const likeStep = (Number.isFinite(likeConfig.everyMinutes) && likeConfig.everyMinutes > 0 ? likeConfig.everyMinutes : 60) * 60000;
+  const baseLikes = () => (Number.isFinite(likeSince) ? likeBase + Math.max(0, Math.floor((Date.now() - likeSince) / likeStep)) : likeBase);
   let liked = storage.get('personal-homepage-liked') === 'true';
   const renderLikes = () => {
-    $('#appreciation-count').textContent = likes;
+    $('#appreciation-count').textContent = baseLikes() + (liked ? 1 : 0);
     likeButton.setAttribute('aria-pressed', String(liked));
     likeButton.classList.toggle('is-liked', liked);
     $('#appreciation-note').textContent = liked ? '谢谢你的喜欢 ♥' : '喜欢这个主页？点一下 ♥';
   };
   likeButton.addEventListener('click', () => {
-    liked = !liked; likes = Math.max(0, likes + (liked ? 1 : -1));
-    storage.set('personal-homepage-liked', String(liked)); storage.set('personal-homepage-likes', String(likes));
+    liked = !liked;
+    storage.set('personal-homepage-liked', String(liked));
     renderLikes();
   });
   renderLikes();
+  setInterval(renderLikes, 60000);
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealItems = $$('[data-reveal]');

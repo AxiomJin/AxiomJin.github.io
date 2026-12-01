@@ -40,6 +40,11 @@ window.HOMEPAGE_DATA = {
     ]
   },
   "cv": "",
+  "appreciation": {
+    "base": 319,
+    "since": "2026-12-01T23:00:00+08:00",
+    "everyMinutes": 60
+  },
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
   "links": [
     {
