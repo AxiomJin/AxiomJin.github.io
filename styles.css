@@ -477,16 +477,6 @@ h2 {
   transition: opacity .4s;
 }
 .portrait:hover::after { opacity: 1; }
-.caption {
-  position: absolute;
-  bottom: 2px; left: 74px;
-  display: grid;
-  gap: 5px;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.caption span:last-child { font-size: 10px; opacity: .7; }
-
 .hero-foot {
   position: absolute;
   left: 40px; right: 40px; bottom: 26px;
@@ -1983,11 +1973,10 @@ h2 {
   .hero h1 { margin: 20px 0 24px; }
   .intro { font-size: 15.5px; }
   .actions { gap: 18px; flex-wrap: wrap; }
-  .scene { height: 400px; } /* room for the caption under the tilted photo */
+  .scene { height: 400px; }
   .portrait-tilt { width: 210px; height: 300px; }
   .model-halo { width: 430px; height: 430px; }
   .intro br { display: none; }
-  .caption { left: 34px; }
   .hero-foot-static { display: none; }
   .hero-live { font-size: 11.5px; }
   .hero-scroll { font-size: 0; margin-left: auto; }
