@@ -538,10 +538,20 @@
     } catch { return false; }
   };
 
-  // 自动发信只在接入了预约接口的站点启用（viatumlab.com 与本地开发）；GitHub Pages 等纯静态托管降级为邮件草稿
+  // 自动发信走预约接口：同源部署直接相对路径；GitHub Pages 等纯静态托管通过 remote 跨域直连同一后端
   const staticHosts = Array.isArray(data.meeting?.staticHosts) ? data.meeting.staticHosts : ['.github.io'];
   const isStaticHost = staticHosts.some((suffix) => location.hostname === suffix.replace(/^\./, '') || location.hostname.endsWith(suffix));
-  const automatic = data.meeting?.mode === 'automatic' && !isStaticHost;
+  const remoteBase = isStaticHost && typeof data.meeting?.remote === 'string' && data.meeting.remote.trim() ? new URL(data.meeting.remote, document.baseURI) : null;
+  const allowedOrigins = new Set([location.origin, ...(Array.isArray(data.meeting?.allowedOrigins) ? data.meeting.allowedOrigins : [])]);
+  const apiEndpoint = (path) => {
+    const url = remoteBase ? new URL(path, remoteBase) : new URL(path, document.baseURI);
+    if (!allowedOrigins.has(url.origin)) throw new Error('Invalid endpoint');
+    return url;
+  };
+  const apiFetch = (url, options = {}) => (remoteBase
+    ? fetch(url, { ...options, mode: 'cors', credentials: 'omit' })
+    : fetch(url, { ...options, credentials: 'same-origin' }));
+  let automatic = data.meeting?.mode === 'automatic' && (!isStaticHost || Boolean(remoteBase));
   const copyButton = document.querySelector('#meeting-copy');
   let lastPayload = '';
   let requestId = '';
@@ -563,6 +573,18 @@
   };
 
   let refreshing = false;
+  // the mirror reaches the API over CORS; if that link is down, fall back to the mail draft instead of an error
+  const degradeToDraft = (message) => {
+    automatic = false;
+    scheduleLoaded = false;
+    busy = [];
+    renderWeek(true);
+    submit.textContent = data.email ? '生成邮件草稿 ↗' : '复制邀请 ↗';
+    submit.disabled = false;
+    copyButton.disabled = false;
+    document.querySelector('#cal-updated').textContent = '北京时间 · 意向时间';
+    showFeedback(message, 'info', false);
+  };
   const refreshAvailability = async () => {
     if (!automatic || refreshing || submitting) return;
     refreshing = true;
@@ -570,9 +592,8 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const endpoint = new URL(data.meeting.availability || `${data.meeting.endpoint}/availability`, document.baseURI);
-      if (endpoint.origin !== location.origin) throw new Error('Invalid availability endpoint');
-      const response = await fetch(endpoint, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+      const endpoint = apiEndpoint(data.meeting.availability || `${data.meeting.endpoint}/availability`);
+      const response = await apiFetch(endpoint, { cache: 'no-store', signal: controller.signal });
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw new Error('Availability unavailable');
       const result = await response.json();
       if (result?.ok !== true || result.timezone !== 'Asia/Shanghai' || !Array.isArray(result.busy)) throw new Error('Invalid availability response');
@@ -593,12 +614,16 @@
       if (initial && selectedTime) showFeedback('预约功能已就绪，确认会议已同步；填写信息后可发送邀请。', 'info', false);
     } catch {
       scheduleLoaded = false;
+      if (remoteBase) {
+        degradeToDraft('预约功能已就绪，可生成邮件草稿或复制邀请。');
+        return;
+      }
       updated.textContent = '占用状态读取失败，请刷新日历';
       showFeedback('无法读取已预约时间，发送暂不可用；请刷新日历或复制邀请后联系我。', 'error', false);
     } finally {
       clearTimeout(timeout);
       refreshing = false;
-      submit.disabled = submitting || !scheduleLoaded;
+      submit.disabled = automatic ? (submitting || !scheduleLoaded) : false;
     }
   };
 
@@ -651,8 +676,7 @@
     const idleLabel = submit.textContent;
     try {
       if (automatic && !copyOnly) {
-        const endpoint = new URL(data.meeting.endpoint, document.baseURI);
-        if (endpoint.origin !== location.origin) throw new Error('预约接口配置无效，请复制邀请联系我。');
+        const endpoint = apiEndpoint(data.meeting.endpoint);
         if (typeof window.crypto?.randomUUID !== 'function' || typeof window.fetch !== 'function' || typeof window.AbortController !== 'function') {
           throw new Error('当前浏览器不支持安全提交，请升级浏览器，或复制邀请后邮件联系我。');
         }
@@ -667,11 +691,10 @@
         let response;
         let result;
         try {
-          response = await fetch(endpoint, {
+          response = await apiFetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ...fields, requestId }),
-            credentials: 'same-origin',
             signal: controller.signal,
           });
           if (!response.headers.get('content-type')?.includes('application/json')) {

@@ -32,7 +32,12 @@ window.HOMEPAGE_DATA = {
   "meeting": {
     "mode": "automatic",
     "endpoint": "api/meetings",
-    "availability": "api/meetings/availability"
+    "availability": "api/meetings/availability",
+    "remote": "https://viatumlab.com/hongbo-jin/",
+    "allowedOrigins": [
+      "https://viatumlab.com",
+      "https://axiomjin.github.io"
+    ]
   },
   "cv": "",
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
