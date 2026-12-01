@@ -14,6 +14,15 @@ window.HOMEPAGE_DATA = {
     "Reinforcement Learning",
     "Embodied AI"
   ],
+  "researchTopics": [
+    "Agent",
+    "Harness",
+    "World Model",
+    "Math",
+    "Reinforcement Learning",
+    "Multimodal",
+    "Embodied AI"
+  ],
   "photo": "portrait.png?v=20261201-avatar2",
   "email": "hbjin25@stu.pku.edu.cn",
   "meeting": {

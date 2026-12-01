@@ -336,25 +336,6 @@ h2 {
   max-width: 34em;
 }
 .intro strong { font-weight: 600; color: var(--ink); }
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 26px;
-  max-width: 520px;
-}
-.pills li {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .02em;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 13px;
-  background: var(--elev);
-  transition: border-color .25s, color .25s;
-}
-.pills li:hover { border-color: var(--accent); color: var(--accent-strong); }
 .actions {
   display: flex;
   align-items: center;
@@ -389,14 +370,14 @@ h2 {
 /* portrait scene */
 .scene {
   position: relative;
-  height: 580px;
+  height: 500px;
   display: grid;
   place-items: center;
 }
 .model-halo {
   position: absolute;
   left: 50%;
-  top: 43%;
+  top: 50%;
   translate: -50% -50%;
   width: 560px;
   height: 560px;
@@ -421,14 +402,13 @@ h2 {
 .model-halo .halo-chosen { stroke-width: 1.3; opacity: .65; }
 .model-halo .halo-leaves { fill: var(--paper); stroke-opacity: .4; }
 .model-halo .halo-reference { opacity: .25; stroke-dasharray: 2 4; }
-.model-halo .halo-label, .model-halo .halo-symbol {
-  fill: currentColor;
-  stroke: none;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 9px;
-  opacity: .65;
-}
-.model-halo .halo-label { font-size: 8px; letter-spacing: 1.4px; opacity: .5; }
+.model-halo .halo-orbit-inset { opacity: .32; stroke-width: .8; stroke-dasharray: 1 7; }
+.model-halo .halo-orbit-inset circle { fill: currentColor; stroke: none; stroke-dasharray: none; }
+.model-halo .halo-ornament { stroke-width: 1.1; opacity: .67; }
+.model-halo .halo-ornament .halo-geometry { stroke-opacity: .56; }
+.model-halo .halo-ornament .halo-ring { stroke-width: 1.15; stroke-opacity: .8; }
+.model-halo .halo-world, .model-halo .halo-embodied { color: color-mix(in srgb, var(--accent) 55%, var(--sage)); }
+.model-halo .halo-math, .model-halo .halo-multimodal { color: color-mix(in srgb, var(--accent) 80%, var(--sage)); }
 .model-halo .halo-flow {
   stroke-width: 1.05;
   stroke-dasharray: 3 19;
@@ -439,8 +419,7 @@ h2 {
 .model-halo .halo-feedback.halo-flow { animation-duration: 12s; }
 :root[data-theme="dark"] .model-halo .halo-panel { stroke-opacity: .65; }
 :root[data-theme="dark"] .model-halo .halo-detail { opacity: .35; }
-:root[data-theme="dark"] .model-halo .halo-symbol { opacity: .8; }
-:root[data-theme="dark"] .model-halo .halo-label { opacity: .65; }
+:root[data-theme="dark"] .model-halo .halo-ornament { opacity: .85; }
 @keyframes halo-flow {
   to { stroke-dashoffset: -132; }
 }
@@ -449,11 +428,10 @@ h2 {
   position: relative;
   width: 258px; height: 362px;
   rotate: 2.5deg;
-  translate: 0 -64px;
   transition: rotate .6s, translate .6s;
   z-index: 1;
 }
-.portrait-tilt:hover { rotate: 0deg; translate: 0 -72px; }
+.portrait-tilt:hover { rotate: 0deg; translate: 0 -8px; }
 .portrait {
   margin: 0;
   width: 100%; height: 100%;
@@ -479,33 +457,15 @@ h2 {
 }
 .portrait:hover::after { opacity: 1; }
 
-/* A small circuit of research themes below the portrait, not over the face. */
+/* Research topics belong to the biography; the portrait remains illustration-only. */
 .research-field {
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  translate: -50% 0;
-  width: min(480px, calc(100% + 12px));
-  z-index: 2;
-  pointer-events: none;
+  width: min(100%, 560px);
+  margin-top: 24px;
 }
-.field-circuit {
-  display: block;
-  width: min(420px, 100%);
-  height: 20px;
-  margin: 0 auto 10px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-opacity: .46;
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.field-circuit circle { fill: var(--accent); stroke: none; }
 .field-nodes {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 .field-nodes li {
@@ -515,7 +475,7 @@ h2 {
   min-height: 33px;
   padding: 6px 10px;
   border: 1px solid var(--hairline);
-  border-radius: 7px;
+  border-radius: 9px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   box-shadow: var(--card-highlight), 0 3px 12px -7px color-mix(in srgb, var(--ink) 25%, transparent);
   color: var(--ink-soft);
@@ -2012,7 +1972,7 @@ h2 {
   .wrap { padding-inline: 26px; }
   .head-inner { padding-inline: 26px; gap: 16px; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: calc(var(--head-h) + 40px); }
-  .scene { height: 560px; margin-top: 10px; }
+  .scene { height: 430px; margin-top: 10px; }
   .hero-foot { left: 26px; right: 26px; }
   .sec-head { flex-direction: column; align-items: flex-start; }
   .sec-note { text-align: left; }
@@ -2035,11 +1995,9 @@ h2 {
   .hero h1 { margin: 20px 0 24px; }
   .intro { font-size: 15.5px; }
   .actions { gap: 18px; flex-wrap: wrap; }
-  .scene { height: 510px; }
-  .portrait-tilt { width: 210px; height: 300px; translate: 0 -78px; }
-  .portrait-tilt:hover { translate: 0 -86px; }
-  .model-halo { width: 430px; height: 430px; top: 36%; }
-  .research-field { bottom: 4px; }
+  .scene { height: 400px; }
+  .portrait-tilt { width: 210px; height: 300px; }
+  .model-halo { width: 430px; height: 430px; }
   .field-nodes { gap: 7px; }
   .field-nodes li { min-height: 31px; padding: 5px 8px; font-size: 9px; }
   .intro br { display: none; }
@@ -2102,10 +2060,7 @@ h2 {
   }
   .js [data-reveal] { opacity: 1; translate: 0 0; }
   .ambient i { translate: 0 0; }
-  .portrait-tilt, .portrait-tilt:hover { rotate: 2.5deg; translate: 0 -64px; }
-  @media (max-width: 620px) {
-    .portrait-tilt, .portrait-tilt:hover { translate: 0 -78px; }
-  }
+  .portrait-tilt, .portrait-tilt:hover { rotate: 2.5deg; translate: 0 0; }
   .card:hover, .solid:hover { translate: 0 0; }
 }
 
@@ -2155,10 +2110,8 @@ html { scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transpar
 }
 .hero h1 .en-sub { color: var(--accent); }
 .eyebrow .dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
-.pills li {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  border-color: var(--hairline);
-  box-shadow: var(--card-highlight), 0 1px 2px rgba(13, 18, 32, .04);
+.field-nodes li {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }

@@ -75,12 +75,13 @@
   setText('#about-affiliation', data.affiliation || data.role);
   const englishName = data.englishName || 'Hongbo Jin';
   setText('#english-name', englishName);
-  setText('.caption span:first-child', englishName);
   document.title = `${data.name || '靳宏博'} · ${englishName} — ${data.role || 'AI Researcher & Builder'}`;
   $('#year').textContent = new Date().getFullYear();
 
   const tags = $('#hero-tags');
-  tags.replaceChildren(...(data.keywords || []).map((keyword) => make('li', '', keyword)));
+  const topicIcons = new Map($$('li', tags).map((item) => [item.textContent.trim(), item]));
+  const researchTopics = Array.isArray(data.researchTopics) ? data.researchTopics : [...topicIcons.keys()];
+  tags.replaceChildren(...researchTopics.map((topic) => topicIcons.get(topic)?.cloneNode(true) || make('li', '', topic)));
 
   const photo = $('#portrait-image');
   const fallback = $('#portrait-art');
