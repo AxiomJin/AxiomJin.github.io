@@ -105,18 +105,6 @@
   }
   if (photo.complete) showPhoto(photo.naturalWidth > 0);
 
-  const heroSocial = $('#hero-social');
-  heroSocial.replaceChildren();
-  (data.links || []).forEach((item) => {
-    const url = safeUrl(item.url); if (!url) return;
-    const link = make('a', 'soc social-link');
-    const label = item.label || item.name || '社交链接';
-    setLink(link, url); link.setAttribute('aria-label', label); link.title = label;
-    const linkLabel = (item.name || item.label || '').toLowerCase();
-    link.append(icon(linkLabel.includes('github') ? 'github' : linkLabel.includes('mail') ? 'mail' : 'arrow', 17));
-    heroSocial.append(link);
-  });
-
   const aboutParagraphs = data.about || [];
   setText('#about-lead', aboutParagraphs[0] || data.note);
   const bio = $('#about-bio');

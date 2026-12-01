@@ -339,12 +339,17 @@ h2 {
 .hero-role .role-link {
   display: inline-flex;
   align-items: center;
-  margin: 0 1px;
-  color: var(--accent);
-  vertical-align: -1px;
-  transition: color .25s, translate .25s;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  margin-left: 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-strong);
+  vertical-align: -4px;
+  transition: background .25s, color .25s, translate .25s;
 }
-.hero-role .role-link:hover { color: var(--accent-strong); translate: 0 -1px; }
+.hero-role .role-link:hover { background: color-mix(in srgb, var(--accent) 34%, transparent); translate: 0 -1px; }
 .hero-role .role-link svg { display: block; }
 .actions {
   display: flex;
