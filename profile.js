@@ -38,8 +38,8 @@ window.HOMEPAGE_DATA = {
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
   "links": [
     {
-      "label": "ViaTumLab",
-      "url": "https://viatumlab.inkmindspace.com/"
+      "label": "InkMind",
+      "url": "https://inkmind-ai.com/"
     }
   ],
   "about": [

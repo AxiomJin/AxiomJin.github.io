@@ -112,7 +112,7 @@
   const facts = Array.isArray(data.facts) ? [...data.facts] : [];
   const fallbackFacts = [
     { value: data.affiliation || '北京大学', label: '学习与工作' },
-    { value: 'ViaTumLab', label: '当前角色' },
+    { value: 'InkMind', label: '当前角色' },
     { value: 'Agentic RL', label: '研究主题' },
     { value: 'Agents & RL', label: '研究关键词' },
   ];
@@ -310,7 +310,7 @@
     setLink(link, project.url);
     const title = make('h3', '', project.title);
     const meta = make('p', 'proj-meta');
-    meta.append(make('span', 'role', 'ViaTumLab'), make('span', '', 'Open source'));
+    meta.append(make('span', 'role', 'InkMind'), make('span', '', 'Open source'));
     if (featured) {
       title.append(make('span', 'arrow', '↗'));
       const copy = make('div', 'card-copy');
@@ -363,7 +363,7 @@
 
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '') ? data.email : '';
   const links = data.links || [];
-  const primaryLink = links.find((item) => /viatum/i.test(item.label || item.name || '')) || links[0];
+  const primaryLink = links.find((item) => /inkmind|viatum/i.test(item.label || item.name || '')) || links[0];
   const primaryUrl = primaryLink ? safeUrl(primaryLink.url) : '';
   const emailText = $('#email-text'); emailText.replaceChildren(document.createTextNode(`${email} `), make('span', '', '↗'));
   const copyEmail = $('#copy-email');
@@ -374,7 +374,7 @@
     emailText.replaceChildren(document.createTextNode(email), make('span', '', ' ↗'));
   } else if (primaryUrl) {
     setLink(emailText, primaryUrl);
-    emailText.replaceChildren(document.createTextNode(primaryLink.label || primaryLink.name || 'ViaTumLab'), make('span', '', ' ↗'));
+    emailText.replaceChildren(document.createTextNode(primaryLink.label || primaryLink.name || 'InkMind'), make('span', '', ' ↗'));
   }
   setText('.contact-copy .bio', data.contactMessage);
   const elsewhere = $('.else-grid');
