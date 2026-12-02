@@ -592,7 +592,7 @@
     submit.textContent = data.email ? '生成邮件草稿 ↗' : '复制邀请 ↗';
     submit.disabled = false;
     copyButton.disabled = false;
-    document.querySelector('#cal-updated').textContent = '北京时间 · 意向时间';
+    document.querySelector('#cal-updated').textContent = '';
     showFeedback(message, 'info', false);
   };
   const refreshAvailability = async () => {
@@ -619,8 +619,8 @@
       scheduleLoaded = true;
       if (drag) pendingRender = true;
       else renderWeek(true);
-      const synced = typeof result.calendarSyncedAt === 'string' ? Date.parse(result.calendarSyncedAt) : NaN;
-      updated.textContent = Number.isFinite(synced) ? `北京时间 · 已同步飞书日程（${chinaTime(synced)}）` : '北京时间 · 已同步确认会议';
+      updated.textContent = '';
+      updated.dataset.synced = 'true';
       if (initial && selectedTime) showFeedback('预约功能已就绪，确认会议已同步；填写信息后可发送邀请。', 'info', false);
     } catch {
       scheduleLoaded = false;
@@ -629,6 +629,7 @@
         return;
       }
       updated.textContent = '占用状态读取失败，请刷新日历';
+      delete updated.dataset.synced;
       showFeedback('无法读取已预约时间，发送暂不可用；请刷新日历或复制邀请后联系我。', 'error', false);
     } finally {
       clearTimeout(timeout);
@@ -767,7 +768,7 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAvailability(); });
     setInterval(() => { if (!document.hidden) refreshAvailability(); }, 30000);
   } else {
-    document.querySelector('#cal-updated').textContent = '北京时间 · 意向时间';
+    document.querySelector('#cal-updated').textContent = '';
     showFeedback('预约功能已就绪，可生成邮件草稿或复制邀请。', 'info', false);
   }
 })();
