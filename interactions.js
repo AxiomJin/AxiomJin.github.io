@@ -28,8 +28,9 @@
   const editorError = document.querySelector('#cal-editor-error');
   const editorSave = document.querySelector('#cal-editor-save');
   const editTime = $('#meeting-edit-time');
-  const VIEW_START = 8 * 60;
-  const VIEW_END = 24 * 60;
+  // each calendar day runs 10:00 -> 01:00 the next morning (minutes since that day's midnight, so up to 1500)
+  const VIEW_START = 10 * 60;
+  const VIEW_END = 25 * 60;
   const VIEW_SPAN = VIEW_END - VIEW_START;
   const STEP = 30;
   const MAX_DURATION = VIEW_SPAN;
@@ -68,8 +69,17 @@
     const thursday = dayDate(addDays(value, 3 - weekdayIndex(value)));
     return Math.floor((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1, 12)) / 604800000) + 1;
   };
-  const timeValue = (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-  const toMinutes = (time) => /^\d{2}:\d{2}$/.test(time || '') ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : NaN;
+  // clock text always wraps at midnight; anything before VIEW_START can only be the small hours after midnight
+  const timeValue = (minutes) => {
+    const wrapped = ((minutes % 1440) + 1440) % 1440;
+    return `${String(Math.floor(wrapped / 60)).padStart(2, '0')}:${String(wrapped % 60).padStart(2, '0')}`;
+  };
+  const toMinutes = (time) => {
+    if (!/^\d{2}:\d{2}$/.test(time || '')) return NaN;
+    const value = Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+    return value < VIEW_START ? value + 1440 : value;
+  };
+  const clockLabel = (minutes) => (minutes >= 1440 ? `次日 ${timeValue(minutes)}` : timeValue(minutes));
   const startAt = (value, minutes) => Date.parse(`${value}T00:00:00+08:00`) + minutes * 60000;
   const duration = () => Number(durationInput.value);
   const bookableDay = (value) => value >= todayValue && value <= addDays(todayValue, BOOK_DAYS);
@@ -109,7 +119,7 @@
   };
 
   const updateSelectionLabel = () => {
-    selection.textContent = selectedDate && selectedTime ? `${selectedDate} · ${selectedTime} · ${duration()} 分钟` : '请选择日期和时间';
+    selection.textContent = selectedDate && selectedTime ? `${selectedDate} · ${clockLabel(toMinutes(selectedTime))} · ${duration()} 分钟` : '请选择日期和时间';
     $('#meeting-duration-label').textContent = `${duration()} 分钟`;
     editTime.disabled = !selectedDate;
   };
@@ -330,7 +340,7 @@
     timeInput.replaceChildren(...values.map((value) => {
       const option = document.createElement('option');
       option.value = value;
-      option.textContent = value;
+      option.textContent = clockLabel(toMinutes(value));
       option.selected = value === selectedTime;
       return option;
     }));
@@ -357,7 +367,7 @@
     dateInput.value = date;
     updateTimeOptions();
     fallback.hidden = true;
-    if (announce) showFeedback(`已选择 ${date} ${time}–${timeValue(toMinutes(time) + duration())}，可在表单中调整。`, 'info', false);
+    if (announce) showFeedback(`已选择 ${date} ${clockLabel(toMinutes(time))}–${timeValue(toMinutes(time) + duration())}，可在表单中调整。`, 'info', false);
   };
 
   const readDraft = () => ({ date: editorDate.value, start: toMinutes(editorStart.value), length: editorDuration.valueAsNumber });
@@ -368,7 +378,7 @@
     let message = '';
     if (!date || !bookableDay(date)) message = '请选择未来四周内的日期。';
     else if (!Number.isInteger(length) || length < 1 || length > VIEW_SPAN) message = '请填写有效的正整数分钟数。';
-    else if (start + length > VIEW_END) message = '会议需在 24:00 前结束。';
+    else if (start + length > VIEW_END) message = '会议需在次日 01:00 前结束。';
     else if (!validEnd || toMinutes(editorEnd.value) !== start + length) message = '请填写有效的结束时间（HH:MM）。';
     else if (startAt(date, start) <= Date.now()) message = '开始时间已过去，请选择其他时间。';
     else if (!fits(date, start, length)) message = '该时间与已有安排冲突，请缩短时长或调整起止时间。';
@@ -386,7 +396,7 @@
     editorStart.replaceChildren(...Array.from({ length: VIEW_SPAN / STEP }, (_, index) => {
       const option = document.createElement('option');
       option.value = timeValue(VIEW_START + index * STEP);
-      option.textContent = option.value;
+      option.textContent = clockLabel(VIEW_START + index * STEP);
       return option;
     }));
     editorStart.value = timeValue(start);
@@ -645,12 +655,13 @@
       renderWeek(true);
       return;
     }
+    const slotMinutes = toMinutes(timeInput.value);
     const fields = {
       name: $('#meeting-name').value.trim(),
       email: $('#meeting-email').value.trim(),
       topic: $('#meeting-topic').value.trim() || '交流讨论',
       timezone: 'Asia/Shanghai',
-      date: dateInput.value,
+      date: slotMinutes >= 1440 ? addDays(dateInput.value, 1) : dateInput.value,
       time: timeInput.value,
       duration: $('#meeting-duration').value,
       website: $('#meeting-website')?.value || '',
