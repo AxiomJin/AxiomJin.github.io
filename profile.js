@@ -98,6 +98,11 @@ window.HOMEPAGE_DATA = {
       "description": "课程强化学习、结构化自蒸馏与分层策略优化，让推理能力转化为稳定的任务完成能力。"
     },
     {
+      "title": "世界模型",
+      "english": "World Model",
+      "description": "学习对环境动态的内部表征，用于想象、预测与规划，让智能体在行动之前先在脑中推演后果。"
+    },
+    {
       "title": "具身智能",
       "english": "Embodied AI",
       "description": "让智能体走进可交互环境，关注 3D 感知、开放世界游戏智能体与长程任务执行。"
