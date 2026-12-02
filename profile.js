@@ -278,8 +278,8 @@ window.HOMEPAGE_DATA = {
         "Yansong Tang†"
       ],
       "year": 2026,
-      "venue": "arXiv 2026",
-      "status": "preprint",
+      "venue": "AAAI 2027",
+      "status": "published",
       "category": "视频理解",
       "description": "以 ThinkGain 衡量显式推理收益、VRPO 恢复困难样本奖励信号，准确率 +2.98%、输出 Token -22.7%。",
       "url": "https://arxiv.org/abs/2608.01980",
@@ -302,8 +302,8 @@ window.HOMEPAGE_DATA = {
         "Wenbo Xing†"
       ],
       "year": 2026,
-      "venue": "arXiv 2026",
-      "status": "preprint",
+      "venue": "AAAI 2027",
+      "status": "published",
       "category": "具身智能",
       "description": "以反事实 3D 渲染基准揭示大位移下的“运动学崩溃”，提出 TempoVista 与 Kinematic-GSPO，提升动态空间推理鲁棒性。",
       "url": "https://arxiv.org/abs/2609.01059",
