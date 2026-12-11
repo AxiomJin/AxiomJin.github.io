@@ -41,9 +41,9 @@ window.HOMEPAGE_DATA = {
   },
   "cv": "",
   "appreciation": {
-    "base": 319,
-    "since": "2026-12-01T23:00:00+08:00",
-    "everyMinutes": 60
+    "base": 210,
+    "since": "2026-12-11T00:00:00+08:00",
+    "everyMinutes": 1440
   },
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
   "links": [

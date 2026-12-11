@@ -408,7 +408,7 @@
   }));
 
   const likeButton = $('#appreciation');
-  // Displayed count = configured base + one per elapsed hour since the anchor + the visitor's own like.
+  // Displayed count = configured base + one per elapsed interval (everyMinutes) since the anchor + the visitor's own like.
   // Time-derived (no backend), so every visitor sees the same number at the same moment.
   const likeConfig = data.appreciation || {};
   const likeBase = Number.isFinite(likeConfig.base) ? likeConfig.base : 0;
