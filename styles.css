@@ -1075,7 +1075,7 @@ h2 {
   transition: transform 1s;
 }
 .feature:hover .chip { transform: rotateX(26deg) rotateZ(-20deg) translateY(-8px); }
-.chip span { font-family: var(--font-display); font-size: 28px; letter-spacing: .12em; }
+.chip span { font-family: var(--font-display); font-size: 22px; line-height: 1.2; letter-spacing: .1em; text-align: center; }
 .chip small { font-size: 6px; letter-spacing: .22em; text-transform: uppercase; opacity: .8; }
 .trace {
   position: absolute;

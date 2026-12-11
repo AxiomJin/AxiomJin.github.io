@@ -55,7 +55,7 @@ window.HOMEPAGE_DATA = {
   "about": [
     "我是靳宏博，北京大学计算机学院博士生，师从李革教授，也是星途弧光 InkMind 的创始人。我的工作围绕一个问题展开：如何让人工智能从单次回答，走向持续、可靠的真实执行。",
     "研究上，我关注 Agentic RL、Harness、多模态理解与生成、强化学习与具身智能。此前在腾讯 ARC Lab 研究 Minecraft 中的 Game Agent 与推理 Harness，在字节跳动智创负责剪映 Agent 的 Agentic RL 后训练，也曾在滨江研究院与北京大学王选计算机研究所从事 3D 感知、3D LLM 与自动驾驶 Occupancy 研究。",
-    "构建上，我在星途弧光推进 ViaHarness / MetaHarness：把执行编排、长程记忆、工具泛化与评测反馈组织为统一的智能体基础设施，并基于真实轨迹做递归自我改进。",
+    "构建上，我在星途弧光推进 InkMind Harness / MetaHarness：把执行编排、长程记忆、工具泛化与评测反馈组织为统一的智能体基础设施，并基于真实轨迹做递归自我改进。",
     "常用技术栈：Python / C / C++，PyTorch、Transformers、Diffusers、DeepSpeed、TRL、veRL、vLLM。欢迎同行、开发者和有好奇心的人，一起讨论值得解决的问题。"
   ],
   "facts": [
@@ -338,9 +338,9 @@ window.HOMEPAGE_DATA = {
   ],
   "projects": [
     {
-      "title": "ViaHarness",
+      "title": "InkMind Harness",
       "kind": "AGENT INFRASTRUCTURE",
-      "description": "模型之上，应用之下。ViaHarness / MetaHarness 将执行编排、长程上下文记忆、工具分布外泛化与评测反馈解耦为统一的 Harness 内核，并基于真实轨迹实现递归自我改进与任务感知路由。",
+      "description": "模型之上，应用之下。InkMind Harness / MetaHarness 将执行编排、长程上下文记忆、工具分布外泛化与评测反馈解耦为统一的 Harness 内核，并基于真实轨迹实现递归自我改进与任务感知路由。",
       "tags": [
         "Harness",
         "MetaHarness",
@@ -357,7 +357,7 @@ window.HOMEPAGE_DATA = {
       "end": "至今",
       "org": "星途弧光 InkMind",
       "role": "创始人 · CEO（MetaHarness 方向）",
-      "description": "发起并主导 ViaHarness / MetaHarness 跨场景智能体基础设施的研发与商业化。"
+      "description": "发起并主导 InkMind Harness / MetaHarness 跨场景智能体基础设施的研发与商业化。"
     },
     {
       "start": "2026.04",
