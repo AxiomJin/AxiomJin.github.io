@@ -54,7 +54,7 @@ window.HOMEPAGE_DATA = {
   ],
   "about": [
     "我是靳宏博，北京大学计算机学院博士生，师从李革教授，也是星途弧光 InkMind 的创始人。我的工作围绕一个问题展开：如何让人工智能从单次回答，走向持续、可靠的真实执行。",
-    "研究上，我关注 Agentic RL、Harness、多模态理解与生成、强化学习与具身智能。此前在腾讯 ARC Lab 研究 Minecraft 中的 Game Agent 与推理 Harness，在字节跳动智创负责剪映 Agent 的 Agentic RL 后训练，也曾在滨江研究院与北京大学王选计算机研究所从事 3D 感知、3D LLM 与自动驾驶 Occupancy 研究。",
+    "研究上，我关注 Agentic RL、Harness、多模态理解与生成、强化学习与具身智能。此前在腾讯 ARC Lab 研究 Minecraft 中的 Game Agent 与推理 Harness，并参与 World Model 相关研究，在字节跳动智创负责剪映 Agent 的 Agentic RL 后训练，也曾在滨江研究院与北京大学王选计算机研究所从事 3D 感知、3D LLM 与自动驾驶 Occupancy 研究。",
     "构建上，我在星途弧光推进 InkMind Harness / MetaHarness：把执行编排、长程记忆、工具泛化与评测反馈组织为统一的智能体基础设施，并基于真实轨迹做递归自我改进。",
     "常用技术栈：Python / C / C++，PyTorch、Transformers、Diffusers、DeepSpeed、TRL、veRL、vLLM。欢迎同行、开发者和有好奇心的人，一起讨论值得解决的问题。"
   ],
@@ -363,8 +363,8 @@ window.HOMEPAGE_DATA = {
       "start": "2026.04",
       "end": "2026.09",
       "org": "腾讯 ARC Lab",
-      "role": "Game Agent / Game Harness",
-      "description": "在 Minecraft 开放世界研究具身智能体与推理 Harness：构建信息边界隔离的决策时 CoT 合成管线与 Minecraft-CoT 数据集，SFT + 在线 GRPO 训练，在 200+ 长程任务上闭环成功率最高达 44.9%。"
+      "role": "Game Agent / Game Harness / World Model",
+      "description": "在 Minecraft 开放世界研究具身智能体与推理 Harness：构建信息边界隔离的决策时 CoT 合成管线与 Minecraft-CoT 数据集，SFT + 在线 GRPO 训练，在 200+ 长程任务上闭环成功率最高达 44.9%；同时参与 World Model 相关研究。"
     },
     {
       "start": "2025.09",
