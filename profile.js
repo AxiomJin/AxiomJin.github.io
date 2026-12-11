@@ -361,7 +361,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "start": "2026.04",
-      "end": "2026.09",
+      "end": "2026.11",
       "org": "腾讯 ARC Lab",
       "role": "Game Agent / Game Harness / World Model",
       "description": "在 Minecraft 开放世界研究具身智能体与推理 Harness：构建信息边界隔离的决策时 CoT 合成管线与 Minecraft-CoT 数据集，SFT + 在线 GRPO 训练，在 200+ 长程任务上闭环成功率最高达 44.9%；同时参与 World Model 相关研究。"
