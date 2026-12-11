@@ -353,7 +353,7 @@ window.HOMEPAGE_DATA = {
   ],
   "experience": [
     {
-      "start": "2026.09",
+      "start": "2026.11",
       "end": "至今",
       "org": "星途弧光 InkMind",
       "role": "创始人 · CEO（MetaHarness 方向）",
