@@ -118,29 +118,38 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 40px; }
 
-/* ——— ambient colour fields ——— */
-.ambient {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1100px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
+/* Fixed optical studio: the portrait sits in the negative space of the loop. */
+body { isolation: isolate; }
+.arc-field {
+  --studio: #f6f6f8; --pool: #c0d4f1; --pearl: #efded6; --bounce: #d4dbf2;
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse 58% 52% at 89% 81%, var(--pool), transparent 89%),
+    radial-gradient(ellipse 50% 48% at 84% 14%, var(--pearl), transparent 87%),
+    radial-gradient(ellipse 70% 25% at 37% 109%, var(--bounce), transparent), var(--studio);
 }
-.ambient i {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: .5;
-  animation: drift 30s ease-in-out infinite alternate;
-  translate: var(--mx) var(--my);
+[data-theme="dark"] .arc-field {
+  --studio: #0b1020; --pool: #1b2e50; --pearl: #29243d; --bounce: #152442;
 }
-.ambient i:nth-child(1) { width: 640px; height: 580px; background: var(--blob-1); left: 46%; top: 30px; }
-.ambient i:nth-child(2) { width: 480px; height: 430px; background: var(--blob-2); left: 72%; top: 220px; animation-delay: -14s; }
-.ambient i:nth-child(3) { width: 440px; height: 400px; background: var(--blob-3); left: 12%; top: 320px; animation-delay: -7s; }
-@keyframes drift {
-  to { translate: calc(var(--mx) - 90px) calc(var(--my) + 70px); scale: 1.12; }
+.optic-object {
+  position: absolute; top: -1%; right: -8%; width: 76%; height: 96%;
+  background: url('assets/caustic-day.webp') center / contain no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #0009 22%, #000 57%);
 }
+[data-theme="dark"] .optic-object { background-image: url('assets/caustic-night.webp'); }
+:root .optic-object.is-live { background-image: none; }
+.optic-object canvas { display: block; width: 100%; height: 100%; }
+.arc-field::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--studio) 1%, transparent 52%);
+}
+@media (max-width: 920px) {
+  .optic-object { top: 24%; right: -30%; width: 102%; height: 72%; opacity: .82; }
+}
+@media (max-width: 620px) {
+  .optic-object { top: 44%; right: -53%; width: 147%; height: 56%; }
+  .arc-field::after { background: linear-gradient(155deg, var(--studio) 3%, transparent 65%); }
+}
+@media print { .arc-field { display: none; } }
 
 /* ——— shared atoms ——— */
 .eyebrow {
@@ -563,6 +572,12 @@ h2 {
 
 /* ——— sections ——— */
 .section { padding-top: 120px; }
+:is(#about, #publications, #contact) { position: relative; isolation: isolate; }
+:is(#about, #publications, #contact)::before {
+  content: ''; position: absolute; inset: 1% 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--paper) 12% 87%, transparent);
+  mask-image: linear-gradient(transparent, #000 6% 94%, transparent); opacity: .72;
+}
 .sec-head {
   display: flex;
   align-items: flex-end;
@@ -2127,7 +2142,6 @@ h2 {
     transition: none !important;
   }
   .js [data-reveal] { opacity: 1; translate: 0 0; }
-  .ambient i { translate: 0 0; }
   .portrait-tilt, .portrait-tilt:hover { rotate: 2.5deg; translate: 0 0; }
   .card:hover, .solid:hover { translate: 0 0; }
 }
@@ -2157,17 +2171,6 @@ body::before {
   opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.ambient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
-}
-.ambient i { opacity: .42; }
-:root[data-theme="dark"] .ambient i { opacity: .7; }
 
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
 html { scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transparent; }
