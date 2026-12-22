@@ -406,6 +406,13 @@ window.HOMEPAGE_DATA = {
       "description": "负责剪映智能创作 Agent 的 Agentic SFT 与全轨迹强化学习后训练，长链规划与工具调用错误率相对降低 70%+。"
     },
     {
+      "start": "2025.05",
+      "end": "2025.09",
+      "org": "雷鸟创新",
+      "role": "实习生",
+      "description": "负责流式视频感知相关算法研究。"
+    },
+    {
       "start": "2024.12",
       "end": "2025.04",
       "org": "滨江研究院",
