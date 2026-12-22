@@ -231,12 +231,13 @@
         tag.append(make('em', paper.status === 'published' ? 'venue' : 'venue v-pre', paper.venue || paperCategory));
         const title = make('h3', 'ptitle');
         const url = safeUrl(paper.url || '');
-        const titleContent = url ? make('a') : title;
+        const titleUrl = url || safeUrl(paper.pdf || '');
+        const titleContent = titleUrl ? make('a') : title;
         const separator = (paper.title || '').indexOf(':');
         if (separator > 0 && separator < 30) {
           titleContent.append(make('b', '', paper.title.slice(0, separator)), document.createTextNode(paper.title.slice(separator)));
         } else titleContent.textContent = paper.title || '';
-        if (url) { setLink(titleContent, url); title.append(titleContent); }
+        if (titleUrl) { setLink(titleContent, titleUrl); title.append(titleContent); }
         article.append(tag, title);
         if (paper.description) article.append(make('p', 'pdesc', paper.description));
         const authorNames = Array.isArray(paper.authors) ? paper.authors : String(paper.authors || '').split(/,\s*/).filter(Boolean);
@@ -244,7 +245,7 @@
           const authors = make('p', 'authors');
           authorNames.forEach((author, authorIndex) => {
             if (authorIndex) authors.append(document.createTextNode(', '));
-            authors.append(author.replace(/[*†]+$/u, '') === englishName ? make('b', 'me', author) : document.createTextNode(author));
+            authors.append(author.replace(/[*‡†]+$/u, '') === englishName ? make('b', 'me', author) : document.createTextNode(author));
           });
           article.append(authors);
         }
@@ -310,7 +311,7 @@
     setLink(link, project.url);
     const title = make('h3', '', project.title);
     const meta = make('p', 'proj-meta');
-    meta.append(make('span', 'role', 'InkMind'), make('span', '', 'Open source'));
+    meta.append(make('span', 'role', project.role || 'InkMind'), make('span', '', project.resourceLabel || 'Open source'));
     if (featured) {
       title.append(make('span', 'arrow', '↗'));
       const copy = make('div', 'card-copy');

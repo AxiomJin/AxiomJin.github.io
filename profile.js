@@ -182,6 +182,30 @@ window.HOMEPAGE_DATA = {
       "versionNote": "通讯作者（* 共同第一作者，† 通讯作者）"
     },
     {
+      "id": "minecraft-cot",
+      "title": "Minecraft-CoT: Rethinking Reasoning Supervision for Embodied Agents",
+      "authors": [
+        "Hongbo Jin‡*",
+        "Junfu Pu‡†",
+        "Zixiang Liu‡",
+        "Guangzhi Wang",
+        "Yiran Wang",
+        "Cheng Cheng",
+        "Honghao Chen",
+        "Jiayu Ding",
+        "Jingqi Tian",
+        "Ying Shan"
+      ],
+      "year": 2026,
+      "venue": "Preprint 2026",
+      "status": "preprint",
+      "category": "具身智能",
+      "description": "只用动作前可见的线索构建 Minecraft 决策推理数据集。在线强化学习中，Embodied 任务成功率从 35.1% 提至 44.5%，Combat 从 20.8% 提至 29.8%。",
+      "pdf": "assets/minecraft-cot.pdf",
+      "abstract": "Supervising decision-time reasoning in embodied agents faces a fundamental information asymmetry: an offline annotator of a recorded demonstration observes the executed action and its outcome, whereas the acting policy must decide from pre-action context alone. In Minecraft—where agents coordinate first-person visual observations, interface cues, and interaction history over long horizons in a partially observed world—unrestricted retrospective annotation risks teaching rationales that presuppose future outcomes rather than observable decision cues. We present Minecraft-CoT, a framework and dataset that decouple retrospective explanation from decision-time chain-of-thought (CoT) supervision. Minecraft-CoT selects sparse candidate decision points at control transitions, uses a forward teacher pass to draft structured thoughts strictly from pre-action observations and interaction history, restricts hindsight feedback from a reviewer pass to a closed-vocabulary cue category that prompts re-inspection of pre-action evidence, and applies a dedicated verifier pass to check pre-action visual grounding and action compatibility—preserving the original action-only target whenever verification fails. Applying this pipeline to OpenHA demonstrations yields the Minecraft-CoT dataset (199,748 trajectories, 5.58M action steps, and 390,754 verifier-retained thoughts). Under matched backbone, data, and optimization budgets, MC-CoT-SFT improves All-task success over the action-only TextVLA baseline from 26.2% to 29.2% on Embodied tasks and from 9.8% to 11.4% on Combat tasks, while online reinforcement learning (MC-CoT-RL vs. TextVLA-RL) amplifies these gains from 35.1% to 44.5% (+9.4 percentage points) on Embodied and from 20.8% to 29.8% (+9.0 points) on Combat.",
+      "versionNote": "‡ 共同第一作者，† 通讯作者，* 此项工作在 ARC Lab, Tencent IEG 实习期间完成。"
+    },
+    {
       "id": "himac",
       "title": "HiMAC: Hierarchical Macro-Micro Learning for Long-Horizon LLM Agents",
       "authors": [
@@ -349,6 +373,14 @@ window.HOMEPAGE_DATA = {
       "url": "https://viatumlab.inkmindspace.com/",
       "image": "",
       "visual": "harness"
+    },
+    {
+      "title": "Minecraft-CoT",
+      "description": "从 199,748 条 Minecraft 演示轨迹中提取关键决策点，用动作前可见的证据生成并验证了 390,754 条推理标注。",
+      "tags": ["具身智能", "Minecraft", "决策推理"],
+      "url": "assets/minecraft-cot.pdf",
+      "role": "共同第一作者",
+      "resourceLabel": "论文 PDF"
     }
   ],
   "experience": [
