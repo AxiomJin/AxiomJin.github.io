@@ -182,12 +182,10 @@
   const publications = data.publications || [];
   const publicationSection = $('#publications');
   const publicationList = $('#publication-list');
-  const publicationFilters = $('#publication-filters');
   publicationSection.hidden = publications.length === 0;
-  setText('#publication-note', `${publications.length} 篇公开论文 · 按年份与研究方向浏览`);
+  setText('#publication-note', `${publications.length} 篇公开论文 · 按年份浏览`);
   $$('a[href="#publications"]').forEach((link) => { link.hidden = publications.length === 0; });
   const categoryOf = (paper) => paper.category || (paper.tags || [])[0] || paper.venue || '其他';
-  const categories = [...new Set(publications.map(categoryOf))];
   const arxivOf = (paper) => /^\d{4}\.\d{4,5}(?:v\d+)?$/.test(paper.arxiv || '') ? paper.arxiv : '';
   const bibliographyFor = (paper) => {
     if (paper.bibtex) return paper.bibtex;
@@ -213,15 +211,14 @@
     const lines = Object.entries(fields).map(([key, value]) => `  ${key} = {${String(value).replace(/([%&#_])/g, '\\$1')}},`);
     return `@${paper.booktitle ? 'inproceedings' : 'misc'}{${paper.id}-${paper.year},\n${lines.join('\n')}\n}`;
   };
-  const renderPublications = (category = '全部') => {
+  const renderPublications = () => {
     publicationList.replaceChildren();
-    const visiblePapers = publications.filter((paper) => category === '全部' || categoryOf(paper) === category);
-    const years = [...new Set(visiblePapers.map((paper) => paper.year || 'Notes'))].sort().reverse();
+    const years = [...new Set(publications.map((paper) => paper.year || 'Notes'))].sort().reverse();
     years.forEach((year) => {
       const group = make('div', 'pgroup');
       const yearNode = make('div', 'pyear', String(year));
       const list = make('div', 'plist');
-      visiblePapers.filter((paper) => (paper.year || 'Notes') === year).forEach((paper, index) => {
+      publications.filter((paper) => (paper.year || 'Notes') === year).forEach((paper, index) => {
         const paperCategory = categoryOf(paper);
         const article = make('article', 'publication pub');
         article.dataset.category = paperCategory;
@@ -290,16 +287,6 @@
       group.append(yearNode, list); publicationList.append(group);
     });
   };
-  publicationFilters.replaceChildren(...['全部', ...categories].map((category) => {
-    const count = category === '全部' ? publications.length : publications.filter((paper) => categoryOf(paper) === category).length;
-    const button = make('button', 'pfilter', `${category} `); button.type = 'button';
-    button.setAttribute('aria-pressed', String(category === '全部')); button.append(make('i', '', String(count)));
-    button.addEventListener('click', () => {
-      $$('button', publicationFilters).forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      renderPublications(category);
-    });
-    return button;
-  }));
   renderPublications();
 
   const projectGrid = $('#project-grid');

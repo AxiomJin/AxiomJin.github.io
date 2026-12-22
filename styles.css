@@ -1337,34 +1337,6 @@ h2 {
 .news-more { margin-top: 16px; }
 
 /* ——— publications ——— */
-.pub-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 26px;
-}
-.pub-filters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--elev);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  transition: background .2s, color .2s, border-color .2s;
-}
-.pub-filters button:hover { border-color: var(--accent); color: var(--accent-strong); }
-.pub-filters button i {
-  font-style: normal;
-  font-size: 10.5px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.pub-filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.pub-filters button[aria-pressed="true"] i { color: color-mix(in srgb, var(--paper) 65%, transparent); }
 .pgroup {
   display: grid;
   grid-template-columns: 132px minmax(0, 1fr);
@@ -2100,8 +2072,6 @@ h2 {
   .grid3 { grid-template-columns: 1fr; }
   .news-item { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding: 15px 0; }
   .news-item p { grid-column: 1 / -1; font-size: 14.5px; }
-  .pub-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -26px; padding-inline: 26px; scrollbar-width: none; }
-  .pub-filters button { flex: none; }
   .pgroup { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 30px 0; }
   .pyear { position: static; font-size: 34px; }
   .ptitle { font-size: 16px; }
@@ -2328,7 +2298,6 @@ html { scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transpar
 .ptitle a { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s, color .2s; }
 .ptitle a:hover { color: var(--accent-strong); background-size: 100% 1px; }
 .ptitle b { color: var(--ink); }
-.pub-filters button { border-color: var(--hairline); background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .pact { border-color: var(--hairline); background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .pabs { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 
