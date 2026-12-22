@@ -410,7 +410,7 @@ window.HOMEPAGE_DATA = {
       "end": "2025.09",
       "org": "雷鸟创新RayNeo · AI智能眼镜",
       "role": "算法研究员",
-      "description": "面向 AI 眼镜的第一视角视频，研究全双工流式 Harness：异步调度视觉输入与回复解码，让模型在生成回复时仍能处理新帧。在流式后训练中探索 proactive learning，让模型仅依据已到达的帧学习何时主动提示、何时继续观察。针对长视频流，研究实时 KV Cache 的增量更新与选择性淘汰，目标是在有限缓存下保留关键事件的上下文，控制解码时延。"
+      "description": "面向 AI 眼镜的第一视角视频，研究全双工流式 Harness及流式后训练。探索何时主动提示、何时继续观察（proactive learning），并研究实时 KV Cache 的增量更新与选择性淘汰。"
     },
     {
       "start": "2024.12",
