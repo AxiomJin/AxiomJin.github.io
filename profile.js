@@ -46,17 +46,10 @@ window.HOMEPAGE_DATA = {
     "everyMinutes": 1440
   },
   "contactMessage": "欢迎交流研究想法、讨论项目，或只是打个招呼。",
-  "wechat": "kugen2mm",
   "links": [
     {
       "label": "InkMind",
       "url": "https://inkmind-ai.com/"
-    },
-    {
-      "label": "小红书",
-      "name": "个人主页",
-      "icon": "xiaohongshu",
-      "url": "https://www.xiaohongshu.com/user/profile/61c5bb14000000001000cbf1?xsec_token=AB47cFfmW9KhwMzqlYZ3BjoqkC0pU0bh7zmoMbsKYWgBQ%3D&xsec_source=pc_search"
     }
   ],
   "about": [
