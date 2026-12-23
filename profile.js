@@ -426,6 +426,8 @@ window.HOMEPAGE_DATA = {
       "start": "2026.11",
       "end": "至今",
       "org": "星途弧光 InkMind",
+      "logo": "assets/orgs/inkmind.webp",
+      "logoOnDark": "reverse",
       "role": "创始人 · CEO（MetaHarness 方向）",
       "description": "发起并主导 InkMind Harness / MetaHarness 跨场景智能体基础设施的研发与商业化。"
     },
@@ -433,6 +435,7 @@ window.HOMEPAGE_DATA = {
       "start": "2026.04",
       "end": "2026.11",
       "org": "腾讯 ARC Lab",
+      "logo": "assets/orgs/tencent-arc.webp",
       "role": "Game Agent / Game Harness / World Model",
       "description": "在 Minecraft 开放世界研究具身智能体与推理 Harness：构建信息边界隔离的决策时 CoT 合成管线与 Minecraft-CoT 数据集，SFT + 在线 GRPO 训练，在 200+ 长程任务上闭环成功率最高达 44.9%；同时参与 World Model 相关研究。"
     },
@@ -440,6 +443,7 @@ window.HOMEPAGE_DATA = {
       "start": "2025.09",
       "end": "2026.04",
       "org": "字节跳动 · 智创",
+      "logo": "assets/orgs/bytedance.webp",
       "role": "剪映 Agent / Agentic RL 后训练",
       "description": "负责剪映智能创作 Agent 的 Agentic SFT 与全轨迹强化学习后训练，长链规划与工具调用错误率相对降低 70%+。"
     },
@@ -447,6 +451,8 @@ window.HOMEPAGE_DATA = {
       "start": "2025.05",
       "end": "2025.09",
       "org": "雷鸟创新RayNeo · AI智能眼镜",
+      "logo": "assets/orgs/rayneo.webp",
+      "logoOnDark": "reverse",
       "role": "算法研究员",
       "description": "面向 AI 眼镜的第一视角视频，研究全双工流式 Harness及流式后训练。探索何时主动提示、何时继续观察（proactive learning），并研究实时 KV Cache 的增量更新与选择性淘汰。"
     },
@@ -461,6 +467,8 @@ window.HOMEPAGE_DATA = {
       "start": "2023.08",
       "end": "2024.08",
       "org": "北京大学王选计算机研究所",
+      "logo": "assets/orgs/wangxuan.webp",
+      "logoOnDark": "seal",
       "role": "访问学生 · 合作导师王勇涛教授",
       "description": "研究自动驾驶 3D Occupancy 感知，提出雷达-相机多模态时序增强网络 TEOcc，在 nuScenes 取得 SOTA。"
     },

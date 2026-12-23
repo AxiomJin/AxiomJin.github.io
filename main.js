@@ -134,11 +134,23 @@
     const rows = experience.map((item) => {
       const row = make('div', 'xp-entry');
       const detail = make('div');
-      detail.append(
-        make('strong', '', item.org || item.title || ''),
-        make('span', 'what', item.role || item.subtitle || ''),
-        make('p', 'desc', item.description || ''),
-      );
+      const identity = make('div');
+      const label = make('div');
+      if (item.logo) {
+        identity.className = 'xp-identity';
+        const mark = make('span', 'xp-mark');
+        const image = make('img');
+        image.alt = ''; // The adjacent heading already names the organization.
+        if (item.logoOnDark) image.dataset.onDark = item.logoOnDark;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = item.logo;
+        mark.append(image);
+        identity.append(mark);
+      }
+      label.append(make('strong', '', item.org || item.title || ''), make('span', 'what', item.role || item.subtitle || ''));
+      identity.append(label);
+      detail.append(identity, make('p', 'desc', item.description || ''));
       const when = item.start ? `${item.start}${item.end ? ` — ${item.end}` : ''}` : item.period || item.type || 'NOW';
       row.append(make('span', 'when', when), detail);
       return row;
