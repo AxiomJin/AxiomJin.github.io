@@ -476,6 +476,8 @@ window.HOMEPAGE_DATA = {
       "start": "2025.09",
       "end": "2030.06",
       "org": "北京大学 · 计算机学院",
+      "logo": "assets/orgs/wangxuan.webp",
+      "logoOnDark": "seal",
       "role": "计算机科学与技术 · 博士",
       "description": "导师：李革教授。"
     },
@@ -483,6 +485,7 @@ window.HOMEPAGE_DATA = {
       "start": "2021.09",
       "end": "2025.06",
       "org": "华中科技大学 · 计算机学院",
+      "logo": "assets/orgs/hust.webp",
       "role": "计算机科学与技术 · 本科",
       "description": ""
     }
