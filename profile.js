@@ -460,6 +460,8 @@ window.HOMEPAGE_DATA = {
       "start": "2024.12",
       "end": "2025.04",
       "org": "滨江研究院",
+      "logo": "assets/orgs/zju.webp",
+      "logoOnDark": "seal",
       "role": "3D 感知 / 3D LLM",
       "description": "设计几何感知的 3D 视觉 Adapter 与空间位置编码，构建 3D Visual Grounding 与 3D-QA 指令微调管线。"
     },
