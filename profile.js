@@ -450,7 +450,7 @@ window.HOMEPAGE_DATA = {
     {
       "start": "2025.05",
       "end": "2025.09",
-      "org": "雷鸟创新RayNeo · AI智能眼镜",
+      "org": "雷鸟创新RayNeo",
       "logo": "assets/orgs/rayneo.webp",
       "logoOnDark": "reverse",
       "role": "算法研究员",
