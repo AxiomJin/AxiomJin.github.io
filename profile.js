@@ -423,7 +423,7 @@ window.HOMEPAGE_DATA = {
   ],
   "experience": [
     {
-      "start": "2026.11",
+      "start": "2026.10",
       "end": "至今",
       "org": "星途弧光 InkMind",
       "logo": "assets/orgs/inkmind.webp",
@@ -433,7 +433,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "start": "2026.04",
-      "end": "2026.11",
+      "end": "2026.10",
       "org": "腾讯 ARC Lab",
       "logo": "assets/orgs/tencent-arc.webp",
       "role": "Game Agent / Game Harness / World Model",
