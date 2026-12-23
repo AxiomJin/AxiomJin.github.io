@@ -401,9 +401,19 @@
     const link = make('a', 'else-item'); setLink(link, url);
     const label = item.label || item.name || 'Link';
     const text = make('span', '', label); text.append(make('em', '', item.name || url.replace(/^https?:\/\//, '').replace(/\/$/, '')));
-    link.append(icon(label.toLowerCase().includes('github') ? 'github' : 'arrow', 20), text, make('b', '', '↗'));
+    link.append(icon(item.icon || (label.toLowerCase().includes('github') ? 'github' : 'arrow'), 20), text, make('b', '', '↗'));
     elsewhere.append(link);
   });
+  if (data.wechat) {
+    const button = make('button', 'else-item'); button.type = 'button';
+    button.setAttribute('aria-label', `复制微信号 ${data.wechat}`);
+    const text = make('span', '', '微信'); text.append(make('em', '', data.wechat));
+    button.append(icon('wechat', 20), text, make('b', '', '复制'));
+    button.addEventListener('click', async () => {
+      toast(await copyText(data.wechat) ? '微信号已复制' : `请手动复制微信号：${data.wechat}`);
+    });
+    elsewhere.append(button);
+  }
   const meetingLink = make('a', 'else-item'); meetingLink.href = '#availability';
   const meetingText = make('span', '', '预约交流'); meetingText.append(make('em', '', '选择意向时间'));
   meetingLink.append(icon('calendar', 20), meetingText, make('b', '', '↗')); elsewhere.append(meetingLink);
