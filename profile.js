@@ -453,7 +453,7 @@ window.HOMEPAGE_DATA = {
       "org": "雷鸟创新RayNeo",
       "logo": "assets/orgs/rayneo.webp",
       "logoOnDark": "reverse",
-      "role": "算法研究员",
+      "role": "全双工流式 Harness / 流式后训练",
       "description": "面向 AI 眼镜的第一视角视频，研究全双工流式 Harness及流式后训练。探索何时主动提示、何时继续观察（proactive learning），并研究实时 KV Cache 的增量更新与选择性淘汰。"
     },
     {
