@@ -224,6 +224,23 @@
         article.dataset.category = paperCategory;
         const paperId = /^[a-z][a-z0-9-]*$/i.test(paper.id || '') ? paper.id : `${year}-${index}`;
         article.id = `pub-${paperId}`;
+        if (paper.figureAlt && paper.id === paperId) {
+          const figure = make('a', 'pub-figure');
+          const image = make('img');
+          image.alt = paper.figureAlt;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.src = `assets/publications/${paperId}.webp`;
+          figure.href = image.src;
+          figure.target = '_blank';
+          figure.rel = 'noopener noreferrer';
+          figure.setAttribute('aria-label', `查看大图：${paper.figureAlt}（新窗口）`);
+          figure.append(image);
+          article.append(figure);
+          article.classList.add('has-figure');
+        }
+        const details = make('div', 'pub-details');
+        article.append(details);
         const tag = make('p', 'ptag');
         tag.append(make('em', paper.status === 'published' ? 'venue' : 'venue v-pre', paper.venue || paperCategory));
         const title = make('h3', 'ptitle');
@@ -235,8 +252,8 @@
           titleContent.append(make('b', '', paper.title.slice(0, separator)), document.createTextNode(paper.title.slice(separator)));
         } else titleContent.textContent = paper.title || '';
         if (titleUrl) { setLink(titleContent, titleUrl); title.append(titleContent); }
-        article.append(tag, title);
-        if (paper.description) article.append(make('p', 'pdesc', paper.description));
+        details.append(tag, title);
+        if (paper.description) details.append(make('p', 'pdesc', paper.description));
         const authorNames = Array.isArray(paper.authors) ? paper.authors : String(paper.authors || '').split(/,\s*/).filter(Boolean);
         if (authorNames.length) {
           const authors = make('p', 'authors');
@@ -244,9 +261,9 @@
             if (authorIndex) authors.append(document.createTextNode(', '));
             authors.append(author.replace(/[*‡†]+$/u, '') === englishName ? make('b', 'me', author) : document.createTextNode(author));
           });
-          article.append(authors);
+          details.append(authors);
         }
-        if (paper.versionNote) article.append(make('p', 'pdesc', paper.versionNote));
+        if (paper.versionNote) details.append(make('p', 'pdesc', paper.versionNote));
         const actions = make('div', 'pacts');
         let abstract;
         if (paper.abstract) {
@@ -280,7 +297,7 @@
         appendAction(paper.pdf || (arxiv ? `https://arxiv.org/pdf/${arxiv}` : ''), 'PDF');
         appendAction(paper.project, '项目');
         appendAction(paper.code, '代码');
-        if (actions.childElementCount) article.append(actions);
+        if (actions.childElementCount) details.append(actions);
         if (abstract) article.append(abstract);
         list.append(article);
       });

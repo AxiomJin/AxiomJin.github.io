@@ -112,6 +112,7 @@ window.HOMEPAGE_DATA = {
   "publications": [
     {
       "id": "pace",
+      "figureAlt": "PACE 与 SeaCache 在相同预算下生成熊猫举牌图像，对比早期跳步如何影响牌上的拼写。",
       "title": "PACE: Phase-Dispersion-Aware Cache Scheduling for Accelerating Diffusion Models",
       "authors": [
         "Zhongjing Du",
@@ -136,6 +137,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "videocurl",
+      "figureAlt": "VideoCuRL 分别评估视觉与推理难度，沿二维课程网格的对角线由易到难选择 GRPO 训练样本。",
       "title": "VideoCuRL: Video Curriculum Reinforcement Learning with Orthogonal Difficulty Decomposition",
       "authors": [
         "Hongbo Jin",
@@ -160,6 +162,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "videomem",
+      "figureAlt": "VideoMem 将长视频分段编码，把上一段的记忆和问题传给下一段，再据此回答问题。",
       "title": "VideoMem: Enhancing Ultra-Long Video Understanding via Adaptive Memory Management",
       "authors": [
         "Hongbo Jin",
@@ -183,6 +186,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "visd",
+      "figureAlt": "VISD 与 GRPO 的训练对比：整段回答共享奖励与逐词元教师反馈的区别，以及两者的收敛曲线。",
       "title": "VISD: Enhancing Video Reasoning via Structured Self-Distillation",
       "authors": [
         "Hao Lin*",
@@ -207,6 +211,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "minecraft-cot",
+      "figureAlt": "Minecraft-CoT 从游戏演示中筛选决策点、起草并验证推理，再用监督微调和在线 GRPO 训练智能体。",
       "title": "Minecraft-CoT: Rethinking Reasoning Supervision for Embodied Agents",
       "authors": [
         "Hongbo Jin‡*",
@@ -233,6 +238,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "himac",
+      "figureAlt": "HiMAC 的宏观策略优化子任务蓝图，微观策略按蓝图优化原子动作；两阶段共享语言模型参数。",
       "title": "HiMAC: Hierarchical Macro-Micro Learning for Long-Horizon LLM Agents",
       "authors": [
         "Hongbo Jin",
@@ -253,6 +259,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "context-cot",
+      "figureAlt": "Context-CoT 从上下文中取证并采样推理链，按评分准则和学生能力将 25,060 条候选筛至 4,179 条。",
       "title": "Context-CoT: Enhancing Context Learning via High-Quality Reasoning Synthesis",
       "authors": [
         "Hongbo Jin",
@@ -277,6 +284,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "teocc",
+      "figureAlt": "四组街景的体素占据结果，对照真实标注、BEVStereo 与 TEOcc；虚线框标出路边物体的形状差异。",
       "title": "TEOcc: Radar-Camera Multi-Modal Occupancy Prediction via Temporal Enhancement",
       "authors": [
         "Zhiwei Lin*",
@@ -298,6 +306,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "zerosplat",
+      "figureAlt": "同一房间中，不同指令分别指向书桌、多个物体或不存在的泰迪熊；红色显示三维分割结果。",
       "title": "ZeroSplat: Generalized Referring Segmentation in 3D Gaussian Splatting",
       "authors": [
         "Jiayu Ding*",
@@ -319,6 +328,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "adathinkv",
+      "figureAlt": "AdaThinkV 在半圆半径题上直接作答，在视频比例题上先定位两个时间点再比较数据。",
       "title": "AdaThinkV: Adaptive Thinking for Token-Efficient Video Reasoning",
       "authors": [
         "Jingqi Tian*",
@@ -344,6 +354,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "dyn3d",
+      "figureAlt": "Dyn-3D 用床与相机的相对运动举例：画面变化小并不等于距离近，下方展示三类空间推理任务。",
       "title": "Dyn-3D: Unveiling and Resolving Ego-Motion Ambiguity in Vision-Language Models",
       "authors": [
         "Jiayu Ding",
@@ -367,6 +378,7 @@ window.HOMEPAGE_DATA = {
     },
     {
       "id": "ambi3d",
+      "figureAlt": "医疗机器人面对托盘上两只标签不同的瓶子，指令“把瓶子递给我”没有指明要哪一只。",
       "title": "3D Instruction Ambiguity Detection",
       "authors": [
         "Jiayu Ding",
